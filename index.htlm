@@ -1,9 +1,703 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
-  <meta http-equiv="refresh" content="0; url=slot_3BBoBoBoom_gifts_full1.html">
+  <meta charset="UTF-8" />
+  <title>Machine à sous TikTok – 3B Bo Bo Boom</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Police style casino -->
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --gold: #ffc94a;
+      --gold-dark: #b47b26;
+      --green: #18d46b;
+      --bg-dark: #05020a;
+      --panel: rgba(10, 6, 20, 0.9);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont;
+      background: radial-gradient(circle at top, #311848 0%, #05020a 55%, #000000 100%);
+      color: #fff;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* ===== CONTAINER PRINCIPAL ===== */
+    .casino-wrapper {
+      width: 100%;
+      max-width: 1280px;
+      aspect-ratio: 16 / 9;
+      background: radial-gradient(circle at top, #3c1d52 0%, #120815 55%, #05020a 100%);
+      border-radius: 32px;
+      padding: 16px 24px 24px;
+      box-shadow:
+        0 0 40px rgba(0, 0, 0, 0.8),
+        0 0 60px rgba(242, 182, 10, 0.25);
+      border: 4px solid #2b0e29;
+      position: relative;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr) 260px;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 12px;
+    }
+
+    /* ===== BANDEAU JACKPOT ===== */
+    .top-banner {
+      grid-column: 1 / 4;
+      text-align: center;
+      padding: 10px 0 6px;
+      background: linear-gradient(180deg, #7c0b24 0%, #3b030f 40%, #2a020b 100%);
+      border-radius: 999px;
+      border: 4px solid #f8d46b;
+      box-shadow:
+        0 0 40px rgba(0, 0, 0, 0.7),
+        0 0 30px rgba(255, 203, 91, 0.4);
+      position: relative;
+    }
+
+    .top-banner-title {
+      font-family: "Russo One", system-ui;
+      font-size: 32px;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-shadow:
+        0 0 12px rgba(0, 0, 0, 0.8),
+        0 0 18px rgba(255, 255, 255, 0.25),
+        0 0 35px rgba(255, 196, 0, 0.65);
+      text-transform: uppercase;
+    }
+
+    .top-banner-sub {
+      font-size: 12px;
+      letter-spacing: 5px;
+      color: #ffe9a2;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* ===== PANNEAU GAUCHE (paytable) ===== */
+    .side-panel {
+      background: var(--panel);
+      border-radius: 24px;
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      box-shadow:
+        inset 0 0 18px rgba(0, 0, 0, 0.9),
+        0 0 26px rgba(0, 0, 0, 0.8);
+      padding: 14px 10px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    .side-panel h3 {
+      font-family: "Russo One";
+      font-size: 16px;
+      text-align: center;
+      color: var(--gold);
+      margin-bottom: 4px;
+      text-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
+    }
+
+    .payline-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 6px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.06));
+    }
+
+    .pay-symbol {
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .pay-multiplier {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* ===== PANNEAU DROIT (infos live) ===== */
+    .side-panel-right {
+      background: var(--panel);
+      border-radius: 24px;
+      border: 2px solid rgba(255, 255, 255, 0.06);
+      box-shadow:
+        inset 0 0 18px rgba(0, 0, 0, 0.9),
+        0 0 26px rgba(0, 0, 0, 0.8);
+      padding: 14px 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .stream-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #f1d6ff;
+      opacity: 0.9;
+    }
+
+    .stream-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .stream-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #fff;
+      background: radial-gradient(circle at top, rgba(24, 212, 107, 0.4), rgba(6, 38, 16, 0.95));
+    }
+
+    .viewer-tag {
+      background: radial-gradient(circle at top, rgba(255, 119, 190, 0.6), rgba(57, 4, 26, 0.95));
+    }
+
+    /* ===== ZONE CENTRALE (machine) ===== */
+    .slot-area {
+      background: radial-gradient(circle at top, #3e2948 0%, #120a17 55%, #050308 100%);
+      border-radius: 26px;
+      border: 4px solid #f5d47d;
+      box-shadow:
+        0 0 50px rgba(0, 0, 0, 1),
+        0 0 40px rgba(255, 208, 109, 0.5);
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .slot-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .slot-header-left {
+      display: flex;
+      gap: 12px;
+    }
+
+    .slot-label {
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.8;
+      font-size: 11px;
+    }
+
+    .slot-value {
+      font-weight: 700;
+      color: var(--gold);
+      margin-left: 4px;
+    }
+
+    .status-display {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #ffeaa0;
+      text-shadow: 0 0 12px rgba(0, 0, 0, 0.9);
+      text-align: right;
+    }
+
+    .status-display.win {
+      color: #5cffb5;
+    }
+
+    .status-display.lose {
+      color: #ff6f8a;
+    }
+
+    /* ===== ROULEAUX ===== */
+    .reels-frame {
+      margin-top: 4px;
+      flex: 1;
+      background: radial-gradient(circle at top, #252132 0%, #05010a 80%);
+      border-radius: 16px;
+      border: 3px solid rgba(255, 255, 255, 0.1);
+      box-shadow:
+        inset 0 0 22px rgba(0, 0, 0, 1),
+        0 0 30px rgba(0, 0, 0, 0.9);
+      padding: 14px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      align-items: center;
+    }
+
+    .reels-frame.win .reel {
+      box-shadow:
+        inset 0 0 18px rgba(0, 0, 0, 1),
+        0 0 18px rgba(88, 255, 175, 0.7);
+      border-color: rgba(122, 255, 196, 0.8);
+    }
+
+    .reel {
+      height: 100%;
+      background: linear-gradient(180deg, #1a1828 0%, #090512 50%, #1a1828 100%);
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        inset 0 0 18px rgba(0, 0, 0, 0.95),
+        0 0 18px rgba(0, 0, 0, 0.65);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gift-symbol {
+      width: 86%;
+      height: 76%;
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.26), transparent 58%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.18), transparent 45%),
+        linear-gradient(135deg, var(--gift-color-dark), var(--gift-color));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      box-shadow:
+        0 0 20px rgba(0, 0, 0, 0.9),
+        0 0 22px rgba(0, 0, 0, 0.9),
+        0 0 26px rgba(0, 0, 0, 0.9);
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-size: 13px;
+      text-transform: uppercase;
+      text-shadow:
+        0 1px 0 rgba(0, 0, 0, 0.9),
+        0 0 12px rgba(0, 0, 0, 0.9);
+    }
+
+    .gift-symbol span {
+      font-size: 11px;
+      display: block;
+      opacity: 0.9;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .reel.spinning .gift-symbol {
+      filter: brightness(1.05);
+      animation: spinPulse 0.18s linear infinite;
+    }
+
+    @keyframes spinPulse {
+      0%   { transform: translateY(-2px); }
+      50%  { transform: translateY(2px); }
+      100% { transform: translateY(-2px); }
+    }
+
+    /* ===== BAS : crédits + bouton ===== */
+    .bottom-bar {
+      grid-column: 1 / 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 2px;
+      padding: 8px 4px 0;
+    }
+
+    .credits {
+      font-size: 13px;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .credits-label {
+      text-transform: uppercase;
+      font-size: 11px;
+      opacity: 0.8;
+    }
+
+    .credits-value {
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .credits-value.gold {
+      color: var(--gold);
+    }
+
+    .spin-button {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 4px solid #0b3b1f;
+      background: radial-gradient(circle at top, #3bf29b, #00a84f 70%, #005929 100%);
+      box-shadow:
+        0 0 25px rgba(0, 0, 0, 0.9),
+        0 0 30px rgba(28, 255, 166, 0.7);
+      color: #ffffff;
+      font-family: "Russo One";
+      font-size: 20px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      outline: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-shadow:
+        0 2px 0 rgba(0, 0, 0, 0.7),
+        0 0 12px rgba(0, 0, 0, 0.7);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
+    }
+
+    .spin-button:active {
+      transform: translateY(3px) scale(0.97);
+      box-shadow:
+        0 0 8px rgba(0, 0, 0, 0.9),
+        0 0 15px rgba(28, 255, 166, 0.6);
+      filter: brightness(0.92);
+    }
+
+    .spin-button.disabled {
+      cursor: default;
+      filter: grayscale(0.3) brightness(0.8);
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.9);
+    }
+
+    .spin-button-small-label {
+      position: absolute;
+      bottom: 12px;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .note-bottom {
+      font-size: 11px;
+      opacity: 0.7;
+      text-align: right;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 1100px) {
+      .casino-wrapper { transform: scale(0.9); }
+    }
+    @media (max-width: 900px) {
+      body { align-items: flex-start; padding-top: 20px; }
+      .casino-wrapper { transform: scale(0.8); }
+    }
+    @media (max-width: 720px) {
+      .casino-wrapper { transform: scale(0.7); }
+    }
+  </style>
 </head>
 <body>
-  Redirection…
+  <div class="casino-wrapper">
+    <!-- Bandeau -->
+    <div class="top-banner">
+      <div class="top-banner-title">3B BO BO BOOM • SLOT</div>
+      <div class="top-banner-sub">4 CADEAUX IDENTIQUES SUR LA LIGNE = GAIN</div>
+    </div>
+
+    <!-- Panneau gauche -->
+    <aside class="side-panel">
+      <h3>CADEAUX TIKTOK</h3>
+      <div class="payline-row">
+        <div class="pay-symbol">4 × Loup</div>
+        <div class="pay-multiplier">GIGAWIN</div>
+      </div>
+      <div class="payline-row">
+        <div class="pay-symbol">4 × Moto</div>
+        <div class="pay-multiplier">MEGAWIN</div>
+      </div>
+      <div class="payline-row">
+        <div class="pay-symbol">4 × Galaxy / Feux d’artifice</div>
+        <div class="pay-multiplier">BIG WIN</div>
+      </div>
+      <div class="payline-row">
+        <div class="pay-symbol">4 × Rosa / Donut / Cygne</div>
+        <div class="pay-multiplier">NICE WIN</div>
+      </div>
+      <div class="payline-row">
+        <div class="pay-symbol">4 × autres cadeaux</div>
+        <div class="pay-multiplier">CLEAN</div>
+      </div>
+    </aside>
+
+    <!-- Zone centrale machine -->
+    <main class="slot-area">
+      <header class="slot-header">
+        <div class="slot-header-left">
+          <div>
+            <span class="slot-label">Mise</span>
+            <span class="slot-value">1 cadeau TikTok (min pièces)</span>
+          </div>
+          <div>
+            <span class="slot-label">Condition</span>
+            <span class="slot-value">4 symboles identiques sur la ligne</span>
+          </div>
+        </div>
+        <div id="status" class="status-display">
+          En attente de cadeau TikTok…
+        </div>
+      </header>
+
+      <section id="reelsFrame" class="reels-frame">
+        <!-- 4 rouleaux -->
+        <div class="reel" data-index="0">
+          <div class="gift-symbol" data-symbol>
+            GG
+            <span>Good Game</span>
+          </div>
+        </div>
+        <div class="reel" data-index="1">
+          <div class="gift-symbol" data-symbol>
+            COEUR
+            <span>Cloud</span>
+          </div>
+        </div>
+        <div class="reel" data-index="2">
+          <div class="gift-symbol" data-symbol>
+            DONUT
+            <span>Sweet</span>
+          </div>
+        </div>
+        <div class="reel" data-index="3">
+          <div class="gift-symbol" data-symbol>
+            GALAXY
+            <span>Cosmic</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Panneau droit -->
+    <aside class="side-panel-right">
+      <div>
+        <div class="stream-label">Nom du jeu</div>
+        <div class="stream-value">Machine à sous 3B BoBoBoom</div>
+      </div>
+
+      <div>
+        <div class="stream-label">Mode TikTok</div>
+        <div class="stream-tag">1 cadeau = 1 spin</div>
+      </div>
+
+      <div>
+        <div class="stream-label">Rappel</div>
+        <div class="stream-value">
+          Le viewer qui déclenche le spin et aligne 4 mêmes cadeaux sur la ligne
+          centrale gagne ce cadeau en retour. GIGAWIN = 4× Loup, MEGAWIN = 4× Moto.
+        </div>
+      </div>
+    </aside>
+
+    <!-- Barre bas -->
+    <footer class="bottom-bar">
+      <div class="credits">
+        <div>
+          <div class="credits-label">Mode</div>
+          <div class="credits-value gold">TEST OFFLINE</div>
+        </div>
+        <div>
+          <div class="credits-label">Pièces dispo</div>
+          <div class="credits-value gold" id="coinsDisplay">5</div>
+        </div>
+        <div>
+          <div class="credits-label">Minimum pour jouer</div>
+          <div class="credits-value" id="minCoinsDisplay">1 pièce</div>
+        </div>
+      </div>
+
+      <button id="spinButton" class="spin-button">
+        SPIN
+        <div class="spin-button-small-label">TEST</div>
+      </button>
+
+      <div class="note-bottom">
+        À connecter ensuite à Ticfinity (1 cadeau = +X pièces ; spin si minimum ok).
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // ===== LISTE COMPLÈTE DE TES CADEAUX =====
+    const symbols = [
+      { id: "gg", name: "GG", label: "Good Game", color: "#22c55e", colorDark: "#14532d" },
+      { id: "coeur_nuage", name: "Coeur nuage", label: "Love", color: "#f97316", colorDark: "#7c2d12" },
+      { id: "coeur_doigts", name: "Coeur doigts", label: "Love", color: "#fb7185", colorDark: "#881337" },
+      { id: "tofu", name: "Tofu", label: "Cute", color: "#e5e7eb", colorDark: "#4b5563" },
+      { id: "gant_boxe", name: "Gant doré", label: "Boxe", color: "#facc15", colorDark: "#854d0e" },
+      { id: "cornet_glace", name: "Cornet glacé", label: "Ice", color: "#38bdf8", colorDark: "#075985" },
+      { id: "rosa", name: "Rosa", label: "Rose", color: "#ec4899", colorDark: "#831843" },
+      { id: "parfum", name: "Parfum", label: "Chic", color: "#a855f7", colorDark: "#4c1d95" },
+      { id: "donut", name: "Donut", label: "Sweet", color: "#fb923c", colorDark: "#7c2d12" },
+      { id: "amour_langage", name: "Amour langage", label: "Love", color: "#f97316", colorDark: "#7c2d12" },
+      { id: "manette", name: "Manette", label: "Game", color: "#38bdf8", colorDark: "#0f172a" },
+      { id: "casquette", name: "Casquette", label: "Style", color: "#0ea5e9", colorDark: "#082f49" },
+      { id: "confettis", name: "Confettis", label: "Party", color: "#e879f9", colorDark: "#701a75" },
+      { id: "positivite", name: "Positivité", label: "Good vibes", color: "#22c55e", colorDark: "#166534" },
+      { id: "corgi", name: "Corgi", label: "Doggo", color: "#facc15", colorDark: "#854d0e" },
+      { id: "rose_jamais", name: "Rose à jamais", label: "Forever", color: "#f97316", colorDark: "#7c2d12" },
+      { id: "pistolet_argent", name: "Pistolet argent", label: "Cash", color: "#a3a3a3", colorDark: "#404040" },
+      { id: "cygne", name: "Cygne", label: "Elegant", color: "#e5e7eb", colorDark: "#4b5563" },
+      { id: "feux_artifice", name: "Feux d’artifice", label: "Show", color: "#6366f1", colorDark: "#1e3a8a" },
+      { id: "moto", name: "Moto", label: "Speed", color: "#ef4444", colorDark: "#7f1d1d" },
+      { id: "loup", name: "Loup", label: "Wolf", color: "#9ca3af", colorDark: "#111827" }
+    ];
+
+    const reels = Array.from(document.querySelectorAll(".reel"));
+    const statusEl = document.getElementById("status");
+    const spinButton = document.getElementById("spinButton");
+    const reelsFrame = document.getElementById("reelsFrame");
+    const coinsDisplay = document.getElementById("coinsDisplay");
+    const minCoinsDisplay = document.getElementById("minCoinsDisplay");
+
+    // ===== CONFIG PIÈCES =====
+    // ➜ Tu peux changer ici
+    const MIN_COINS = 1;   // minimum de pièces pour pouvoir jouer
+    let coins = 5;         // nombre de pièces de départ pour le mode test
+
+    coinsDisplay.textContent = coins;
+    minCoinsDisplay.textContent = MIN_COINS + " pièce" + (MIN_COINS > 1 ? "s" : "");
+
+    let isSpinning = false;
+
+    function randomSymbol() {
+      return symbols[Math.floor(Math.random() * symbols.length)];
+    }
+
+    function renderSymbol(el, symbolData) {
+      el.textContent = "";
+      el.style.setProperty("--gift-color", symbolData.color);
+      el.style.setProperty("--gift-color-dark", symbolData.colorDark);
+
+      const title = document.createTextNode(symbolData.name.toUpperCase());
+      const sub = document.createElement("span");
+      sub.textContent = symbolData.label;
+
+      el.appendChild(title);
+      el.appendChild(sub);
+    }
+
+    function spin() {
+      if (isSpinning) return;
+
+      // Vérifier les pièces
+      if (coins < MIN_COINS) {
+        statusEl.textContent = "Pas assez de pièces pour jouer (min " + MIN_COINS + ").";
+        statusEl.classList.remove("win");
+        statusEl.classList.add("lose");
+        return;
+      }
+
+      // On consomme le minimum de pièces
+      coins -= MIN_COINS;
+      coinsDisplay.textContent = coins;
+
+      isSpinning = true;
+      spinButton.classList.add("disabled");
+      reelsFrame.classList.remove("win");
+      statusEl.classList.remove("win", "lose");
+      statusEl.textContent = "SPIN en cours…";
+
+      const finalResults = [];
+      let reelsFinished = 0;
+
+      reels.forEach((reel, index) => {
+        const symbolEl = reel.querySelector("[data-symbol]");
+        let elapsed = 0;
+
+        // Durée de spin : 1er = 3000ms, puis +300ms à chaque rouleau
+        const spinDuration = 3000 + index * 300;
+
+        const interval = setInterval(() => {
+          const s = randomSymbol();
+          renderSymbol(symbolEl, s);
+          elapsed += 100;
+          if (elapsed >= spinDuration) {
+            clearInterval(interval);
+            const finalSymbol = randomSymbol();
+            renderSymbol(symbolEl, finalSymbol);
+            finalResults[index] = finalSymbol.id;
+            reelsFinished++;
+
+            if (reelsFinished === reels.length) {
+              onSpinEnd(finalResults);
+            }
+          }
+        }, 100);
+      });
+    }
+
+    function onSpinEnd(results) {
+      // 4 cadeaux sur la même ligne (la seule qu’on voit)
+      const allSame = results.every((id) => id === results[0]);
+
+      if (allSame) {
+        let tier;
+        const id = results[0];
+
+        if (id === "loup") {
+          tier = "GIGAWIN";
+        } else if (id === "moto") {
+          tier = "MEGAWIN";
+        } else {
+          tier = "BIG WIN";
+        }
+
+        statusEl.textContent = tier + " ! 4× " + id.toUpperCase() + " sur la ligne 🔥";
+        statusEl.classList.add("win");
+        reelsFrame.classList.add("win");
+      } else {
+        statusEl.textContent = "Pas 4 mêmes cadeaux sur la ligne… prochain cadeau TikTok pour relancer.";
+        statusEl.classList.add("lose");
+      }
+
+      isSpinning = false;
+      spinButton.classList.remove("disabled");
+    }
+
+    spinButton.addEventListener("click", spin);
+
+    // Symbols de départ au chargement
+    reels.forEach((reel) => {
+      const symbolEl = reel.querySelector("[data-symbol]");
+      const s = randomSymbol();
+      renderSymbol(symbolEl, s);
+    });
+
+    // Pour Ticfinity plus tard : tu pourras appeler window.tiktokSpin()
+    window.tiktokSpin = spin;
+  </script>
 </body>
 </html>
